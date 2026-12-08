@@ -3,6 +3,34 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ---------- Color theme ---------- */
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(theme, save = false) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        themeToggle.innerHTML = '<i class="bx ' + (isLight ? 'bx-moon' : 'bx-sun') + '" aria-hidden="true"></i>';
+        themeToggle.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' mode');
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        themeToggle.title = 'Switch to ' + (isLight ? 'dark' : 'light') + ' mode';
+        if (themeColor) themeColor.content = isLight ? '#f4f6fb' : '#070a12';
+
+        if (save) {
+            try {
+                localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
+            } catch (error) {
+                console.warn('Unable to save the selected color theme:', error);
+            }
+        }
+    }
+
+    setTheme(document.documentElement.dataset.theme || 'dark');
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        setTheme(nextTheme, true);
+    });
+
     /* ---------- Header + mobile nav ---------- */
     const header = document.getElementById('header');
     const navbar = document.getElementById('navbar');

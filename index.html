@@ -7,6 +7,14 @@
     <meta name="description" content="Portfolio of Praise-Jah Ogbonna, a Full Stack and Mobile Developer with 3+ years of experience building Flutter, Node.js, Spring Boot and React applications on Azure.">
     <meta name="theme-color" content="#070a12">
 
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+        } catch (error) {
+            console.warn('Unable to read the saved color theme:', error);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
@@ -36,6 +44,9 @@
             </nav>
 
             <div class="header__actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="bx bx-sun" aria-hidden="true"></i>
+                </button>
                 <a href="#contact" class="btn btn--primary btn--sm header__cta">Let's Talk</a>
                 <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navbar">
                     <span></span><span></span><span></span>
