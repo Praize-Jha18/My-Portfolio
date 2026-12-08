@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+    color-scheme: dark;
     --bg: #070a12;
     --bg-2: #0c111d;
     --surface: rgba(255, 255, 255, 0.035);
@@ -15,6 +16,10 @@
     --accent-2: #818cf8;
     --accent-3: #f472b6;
     --gradient: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+    --button-text: #070a12;
+    --surface-opaque: rgba(12, 17, 29, 0.85);
+    --field-bg: rgba(7, 10, 18, 0.6);
+    --field-placeholder: rgba(154, 164, 184, 0.55);
     --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
     --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --radius: 20px;
@@ -44,6 +49,26 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f6fb;
+    --bg-2: #ffffff;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.96);
+    --border: rgba(28, 38, 72, 0.1);
+    --border-strong: rgba(28, 38, 72, 0.18);
+    --text: #171a2b;
+    --muted: #626b81;
+    --accent: #087f9b;
+    --accent-2: #6454d8;
+    --accent-3: #c24b87;
+    --button-text: #ffffff;
+    --surface-opaque: rgba(255, 255, 255, 0.88);
+    --field-bg: rgba(255, 255, 255, 0.82);
+    --field-placeholder: rgba(98, 107, 129, 0.62);
 }
 
 img {
@@ -70,7 +95,7 @@ button {
 
 ::selection {
     background: var(--accent);
-    color: var(--bg);
+    color: var(--button-text);
 }
 
 /* ---------- Background decoration ---------- */
@@ -87,6 +112,12 @@ button {
     pointer-events: none;
 }
 
+:root[data-theme="light"] .bg-grid {
+    background-image:
+        linear-gradient(rgba(38, 48, 82, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 48, 82, 0.045) 1px, transparent 1px);
+}
+
 .bg-glow {
     position: fixed;
     z-index: -1;
@@ -95,6 +126,10 @@ button {
     opacity: 0.35;
     pointer-events: none;
     animation: drift 18s ease-in-out infinite alternate;
+}
+
+:root[data-theme="light"] .bg-glow {
+    opacity: 0.2;
 }
 
 .bg-glow--one {
@@ -191,7 +226,7 @@ button {
 }
 
 .btn--primary {
-    color: var(--bg);
+    color: var(--button-text);
     background: var(--gradient);
     background-size: 200% 200%;
     box-shadow: 0 8px 30px -8px rgba(34, 211, 238, 0.55);
@@ -255,6 +290,11 @@ button {
     box-shadow: 0 10px 40px -20px rgba(0, 0, 0, 0.8);
 }
 
+:root[data-theme="light"] .header.is-scrolled .header__inner {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 40px -20px rgba(34, 43, 74, 0.24);
+}
+
 .logo {
     display: inline-flex;
     align-items: center;
@@ -271,7 +311,7 @@ button {
     height: 38px;
     border-radius: 11px;
     background: var(--gradient);
-    color: var(--bg);
+    color: var(--button-text);
     font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 0.02em;
@@ -309,6 +349,32 @@ button {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 1.25rem;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.5s var(--ease);
+}
+
+.theme-toggle:hover {
+    transform: rotate(24deg);
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .menu-toggle {
@@ -502,7 +568,7 @@ button {
     gap: 0.7rem;
     padding: 0.7rem 1rem 0.7rem 0.8rem;
     border-radius: 14px;
-    background: rgba(12, 17, 29, 0.85);
+    background: var(--surface-opaque);
     border: 1px solid var(--border-strong);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -831,7 +897,7 @@ button {
     height: 52px;
     border-radius: 14px;
     background: var(--gradient);
-    color: var(--bg);
+    color: var(--button-text);
     font-size: 1.7rem;
 }
 
@@ -1041,7 +1107,7 @@ button {
     height: 42px;
     border-radius: 12px;
     background: var(--gradient);
-    color: var(--bg);
+    color: var(--button-text);
     font-size: 1.4rem;
 }
 
@@ -1172,7 +1238,7 @@ button {
     padding: 0.9rem 1.1rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    background: rgba(7, 10, 18, 0.6);
+    background: var(--field-bg);
     color: var(--text);
     font: inherit;
     font-size: 0.95rem;
@@ -1186,7 +1252,7 @@ button {
 
 .field input::placeholder,
 .field textarea::placeholder {
-    color: rgba(154, 164, 184, 0.55);
+    color: var(--field-placeholder);
 }
 
 .field input:focus,
@@ -1305,7 +1371,7 @@ button {
         gap: 0.25rem;
         padding: 0.75rem;
         border-radius: 22px;
-        background: rgba(12, 17, 29, 0.92);
+        background: var(--surface-opaque);
         border: 1px solid var(--border);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
@@ -1401,6 +1467,27 @@ button {
     .timeline__dot {
         left: -2rem;
     }
+}
+
+:root[data-theme="light"] .section--alt {
+    background: linear-gradient(180deg, transparent, rgba(70, 81, 132, 0.035) 20%, rgba(70, 81, 132, 0.035) 80%, transparent);
+}
+
+:root[data-theme="light"] .marquee {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+:root[data-theme="light"] .skill__bar {
+    background: rgba(38, 48, 82, 0.09);
+}
+
+:root[data-theme="light"] .bento__photo::after {
+    background: linear-gradient(180deg, transparent 48%, rgba(18, 23, 42, 0.72));
+}
+
+:root[data-theme="light"] .bento__photo-badge {
+    background: rgba(255, 255, 255, 0.88);
+    color: #171a2b;
 }
 
 @media (max-width: 520px) {
